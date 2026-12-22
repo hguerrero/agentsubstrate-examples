@@ -1,0 +1,12 @@
+# Atespace access policy: the agent's ServiceAccount may manage actors, tags and egress
+# policies in the java-agent atespace, and nothing else. It cannot create atespaces,
+# read other atespaces, or administer workers or access policies.
+# Applied with:
+#   export AGENT_SA_NAMESPACE=ate-users AGENT_SA=sandbox-agent
+#   envsubst < agent-access.yaml | kubectl ate create access-policy -a java-agent -f -
+metadata:
+  name: default
+bindings:
+- role: editor
+  members:
+  - user:system:serviceaccount:${AGENT_SA_NAMESPACE}:${AGENT_SA}

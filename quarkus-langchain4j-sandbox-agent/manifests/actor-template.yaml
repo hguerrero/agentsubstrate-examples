@@ -1,0 +1,27 @@
+# ActorTemplate (protojson-shaped ateapi.ActorTemplate) for the code sandbox.
+# Applied through the ate API, not kubectl:
+#   export ATESPACE=java-agent TEMPLATE=python-sandbox SANDBOX_IMAGE=<registry>/ate-python-sandbox@sha256:...
+#   envsubst < actor-template.yaml | kubectl ate create actor-template -f -
+# The atespace must exist first. Templates are immutable: to change one, create a new
+# name and point new actors at it.
+metadata:
+  atespace: ${ATESPACE}
+  name: ${TEMPLATE}
+workerSelector:
+  matchLabels:
+    workload: java-sandbox
+containers:
+- name: sandbox
+  image: ${SANDBOX_IMAGE}        # must be pinned by digest
+  wakeupProbe:                   # ResumeActor returns only once this answers 200
+    httpGet:
+      path: /healthz
+      port: 8080
+    timeoutSeconds: 60
+resources:
+  limits:
+    cpuMillicores: 1000
+    memoryBytes: 536870912       # 512Mi
+snapshotConfig:
+  # MEMORY keeps processes and RAM, so Python variables survive suspend and resume.
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

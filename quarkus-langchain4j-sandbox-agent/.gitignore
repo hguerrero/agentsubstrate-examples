@@ -1,0 +1,4 @@
+.ate/
+target/
+.DS_Store
+*.log

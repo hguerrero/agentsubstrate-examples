@@ -1,0 +1,29 @@
+# Warm worker pods that host the sandbox actors. WorkerPool is a Kubernetes CRD, so
+# you apply it with kubectl. The ActorTemplate is not: see actor-template.yaml.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: java-agent-pool
+---
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: java-sandbox
+  namespace: java-agent-pool
+  labels:
+    workload: java-sandbox   # the ActorTemplate selects pools by this label
+spec:
+  replicas: 2
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.1
+  sandboxClasses:
+  - name: gvisor
+  template:
+    # Per-worker capacity. Each sandbox books its own limits (actor-template.yaml)
+    # against this, so a 2-CPU / 2Gi worker hosts up to two 1-CPU / 512Mi sandboxes.
+    resources:
+      limits:
+        cpu: "2"
+        memory: 2Gi
+      requests:
+        cpu: 500m
+        memory: 2Gi

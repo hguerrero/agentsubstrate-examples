@@ -193,10 +193,10 @@ kubectl --context "$ATE_CONTEXT" delete namespace ate-users
 
 | Event | What the agent does | Typical time on `kind` |
 | :--- | :--- | :--- |
-| First code run in a session | `CreateActor` (the actor starts `SUSPENDED`, seeded from the template's golden snapshot), then `ResumeActor`, then opens a route | Create and resume 205 ms, route 650 ms, 1.0 s from request to result |
+| First code run in a session | `CreateActor` (the actor starts `SUSPENDED`, seeded from the template's golden snapshot), then `ResumeActor`, then opens a route | Create and resume 100 to 200 ms, route 650 ms, 1.0 s from request to result |
 | Later run | `ResumeActor` is a no-op if the actor is `RUNNING` | 30 to 40 ms |
-| Session idle for 60 s | `SuspendActor` with `DURABILITY_MODE_SYNCHRONOUS`, so the snapshot is in object storage and a node loss cannot lose it | 155 ms |
-| Run after a suspend | `ResumeActor`, then the run | Resume 70 to 100 ms |
+| Session idle for 60 s | `SuspendActor` with `DURABILITY_MODE_SYNCHRONOUS`, so the snapshot is in object storage and a node loss cannot lose it | 110 to 180 ms |
+| Run after a suspend | `ResumeActor`, then the run | Resume 60 to 140 ms |
 | Session idle for 30 minutes | `DeleteActor` | |
 | Agent restarts | At startup it lists the `sbx-` actors in its atespace. The actor name derives from the session id, so a session finds its sandbox again | Variables survived an agent restart |
 | Agent stops | Running sandboxes are suspended | |
@@ -254,8 +254,8 @@ Session ids match `[A-Za-z0-9._-]{1,64}`.
 
 | Component | Version |
 | :--- | :--- |
-| Agent Substrate | v1.0.1, release images, gVisor sandbox class |
-| `kubectl-ate` | v1.0.0 (works against the v1.0.1 server) |
+| Agent Substrate | v1.0.1 and v1.1.0, release images, gVisor sandbox class |
+| `kubectl-ate` | v1.0.0 (works against both servers) |
 | Kubernetes | `kind` v0.33.0, node v1.37.0, one node |
 | Java | 17.0.20 (Temurin) |
 | Quarkus, quarkus-langchain4j | 3.40.2, 1.15.1 (LangChain4j 1.23.0) |

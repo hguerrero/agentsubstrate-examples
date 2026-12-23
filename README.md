@@ -6,7 +6,7 @@ Worked examples for [Agent Substrate](https://github.com/agent-substrate/substra
 
 | Example | What it shows | Versions |
 | :--- | :--- | :--- |
-| [`quarkus-langchain4j-sandbox-agent`](quarkus-langchain4j-sandbox-agent/) | A Java agent (Quarkus and LangChain4j) that runs the code it generates in Agent Substrate sandboxes. It runs on your laptop and manages the sandboxes through the `ate-api` gRPC API: one actor per chat session, suspend when idle with Python state kept in a memory snapshot, resume in about 100 ms, crash recovery with revert, and an agent identity limited to one atespace | Substrate v1.0.1, Quarkus 3.40.2, quarkus-langchain4j 1.15.1 |
+| [`quarkus-langchain4j-sandbox-agent`](quarkus-langchain4j-sandbox-agent/) | A Java agent (Quarkus and LangChain4j) that runs the code it generates in Agent Substrate sandboxes. It runs on your laptop and manages the sandboxes through the `ate-api` gRPC API: one actor per chat session, suspend when idle with Python state kept in a memory snapshot, resume in about 100 ms, crash recovery with revert, and an agent identity limited to one atespace | Substrate v1.0.1 and v1.1.0, Quarkus 3.40.2, quarkus-langchain4j 1.15.1 |
 
 ## Prerequisites
 
@@ -37,6 +37,8 @@ go run ./cmd/ate-setup deploy ate-system \
 
 kubectl --context kind-ate-examples -n ate-system get pods    # all Running
 ```
+
+To install the latest release instead, use `v1.1.0` in place of `v1.0.1` in the commands in this section. The examples run on both.
 
 `hack/create-kind-cluster.sh` switches your current `kubectl` context to the new cluster. Every command in these examples passes the context explicitly, so you can switch back.
 
